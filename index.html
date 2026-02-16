@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="utf-8">
+        <title>Amino Quiz</title>
+    </head>
+    <body>
+        <style>
+            #disp {
+                object-fit: contain;
+                width: 100%;
+                height: 100%;
+            }
+            #dispdiv {
+                width: 90%;
+                aspect-ratio: 1 / 1;
+                margin: 5%;
+            }
+            
+            
+        </style>
+
+        <div style="text-align: center">
+            <h1>AminoQuiz</h1>
+            <div id="dispdiv">
+                <img id="disp">
+            </div>
+            <div>
+                <label id="question">Question</label>
+            </div>
+            <div>
+                <label id="input">Input</label>
+            </div>
+            <div>
+                <label id="res">Response</label>
+            </div>
+            <div>
+                <label id="log">Log</label>
+            </div>
+        </div>
+
+        <script>
+            let data = [
+                ["Glycine", "Gly", "G"],
+                ["Alanine", "Ala", "A"],
+                ["Valine", "Val", "V"],
+                ["Leucine", "Leu", "L"],
+                ["Serine", "Ser", "S"],
+                ["Threonine", "Thr", "T"],
+                ["Histidine", "His", "H"],
+                ["Cysteine", "Cys", "C"],
+                ["Methionine", "Met", "M"],
+                ["Proline", "Pro", "P"],
+                ["Isoleucine", "Ile", "I"],
+                ["Tyrosine", "Tyr", "Y"],
+                ["Phenylalanine", "Phe", "F"],
+                ["Arginine", "Arg", "R"],
+                ["Tryptophan", "Trp", "W"],
+                ["Lysine", "Lys", "K"],
+                ["AsparticAcid", "Asp", "D"],
+                ["Asparagine", "Asn", "N"],
+                ["GlutamicAcid", "Glu", "E"],
+                ["Glutamine", "Gln", "Q"]];
+            let question = document.getElementById("question");
+            let disp = document.getElementById("disp");
+            let input = document.getElementById("input");
+            let res = document.getElementById("res");
+            let log = document.getElementById("log");
+            let buf = "";
+            let q_num, q_cat;
+            changeQuestion();
+            window.addEventListener("keydown",event => {
+                log.textContent = event.key + event.key.charCodeAt(0);
+                
+                if(event.key.length > 1) {
+                    if(event.code == "Enter") {
+                        checkAnswer();
+                        buf = "";
+                        input.textContent = "Input";
+                        changeQuestion();
+                    } else if(event.code == "Backspace"){
+                        if(buf.length > 0)
+                            buf = buf.substring(0, buf.length - 1);
+                        input.textContent = buf;
+                    }
+                } else {
+                    if(/^[a-zA-Z]+$/.test(event.key))
+                        buf += event.key.toString();
+                    input.textContent = buf;
+                }
+            });
+
+            function checkAnswer() {
+                if(buf.toLowerCase() === data[q_num][q_cat].toLowerCase()) {
+                    res.textContent = "Correct";
+                } else {
+                    res.textContent = "Incorrect "+data[q_num][q_cat];
+                }
+            }
+
+            function changeQuestion() {
+                let new_q_num = Math.floor(Math.random() * 19);
+                q_num = new_q_num >= q_num ? new_q_num + 1 : new_q_num;
+                q_cat = Math.floor(Math.random() * 3);
+                disp.src = "media/" + data[q_num][0] + ".png";
+                question.textContent = 
+                    q_cat == 0 ? "Name" :
+                    q_cat == 1 ? "3" : "1";
+            }
+        </script>
+    </body>
+</html>
